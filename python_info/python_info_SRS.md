@@ -133,28 +133,39 @@ Status: Accepted
 
 This phase implements an Ansible role within the `unixtools` collection that discovers and returns all Python versions installed on a target system. The role is non-idempotent as it gathers fresh information on each execution.
 
-#### Role Structure
+#### Project Structure
 
-The role will be organized following Ansible best practices:
+The project follows Ansible best practices with clear separation between collection code and examples:
 
 ```text
-collections/ansible_collections/unixtools/python_info/
-├── roles/
-│   └── python_info/
-│       ├── tasks/
-│       │   └── main.yml
-│       ├── vars/
-│       │   └── main.yml
-│       ├── meta/
-│       │   └── main.yml
-│       └── README.md
-├── molecule/
-│   └── default/
-│       ├── molecule.yml
-│       ├── converge.yml
-│       └── verify.yml
-└── README.md
+python_info/
+├── playbooks/                          # Example playbooks (outside collection)
+│   └── python_info.yml                # Demo playbook
+├── collections/                        # Collection code
+│   └── ansible_collections/
+│       └── unixtools/
+│           └── python_info/
+│               ├── roles/
+│               │   └── python_info/
+│               │       ├── tasks/
+│               │       │   └── main.yml
+│               │       ├── meta/
+│               │       │   └── main.yml
+│               │       ├── molecule/
+│               │       │   └── default/
+│               │       │       ├── molecule.yml
+│               │       │       ├── converge.yml
+│               │       │       ├── prepare.yml
+│               │       │       └── verify.yml
+│               │       └── README.md
+│               ├── galaxy.yml
+│               └── README.md
+├── requirements.yml
+├── requirements.txt
+└── PREREQUISITES.md
 ```
+
+**Note**: Example playbooks are placed outside the collection for clarity and ease of development/testing.
 
 #### Technical Design
 
@@ -538,7 +549,7 @@ molecule destroy   # Clean up
 
 ```bash
 # From project root
-ansible-playbook python_info/collections/ansible_collections/unixtools/python_info/playbooks/example.yml
+ansible-playbook python_info/playbooks/python_info.yml
 
 # Output will show discovered Python versions
 ```
@@ -576,7 +587,7 @@ python_info_versions_list:
 
 - Role README: `roles/python_info/README.md` - Usage examples, variables, output format
 - Collection README: `README.md` - Installation, overview, development setup
-- Example playbook: `playbooks/example.yml` - Demonstration of role usage
+- Example playbook: `../../../playbooks/python_info.yml` - Demonstration playbook (outside collection)
 
 #### Next Steps for Users
 

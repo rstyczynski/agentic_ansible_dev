@@ -102,7 +102,8 @@ ansible-playbook unixtools.python_info.example
 Or run it directly:
 
 ```bash
-ansible-playbook collections/ansible_collections/unixtools/python_info/playbooks/example.yml
+# From project root
+ansible-playbook python_info/playbooks/python_info.yml
 ```
 
 ## Requirements

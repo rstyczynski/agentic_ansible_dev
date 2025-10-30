@@ -119,12 +119,12 @@ Despite Molecule issues, the role can be validated:
 1. **Syntax Check**:
    ```bash
    ansible-lint roles/python_info/tasks/main.yml
-   ansible-playbook --syntax-check playbooks/example.yml
+   ansible-playbook --syntax-check playbooks/python_info.yml
    ```
 
 2. **Local Execution**:
    ```bash
-   ansible-playbook playbooks/example.yml
+   ansible-playbook playbooks/python_info.yml
    ```
 
 3. **Verify Output Structure**:
