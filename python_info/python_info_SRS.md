@@ -380,7 +380,7 @@ collections:
 ansible>=2.14.0
 ansible-lint>=6.0.0
 molecule>=5.0.0
-molecule-plugins[docker]>=23.0.0
+molecule-plugins[podman]>=23.0.0
 ```
 
 #### References
@@ -416,7 +416,7 @@ This chapter is owned by the Implementor. Product Owner exceptionally may insert
 
 3. **requirements.txt** - Python package dependencies
    - Location: `python_info/requirements.txt`
-   - Specifies: ansible>=2.14.0, ansible-lint>=6.0.0, molecule>=5.0.0, molecule-plugins[docker]>=23.0.0
+   - Specifies: ansible>=2.14.0, ansible-lint>=6.0.0, molecule>=5.0.0, molecule-plugins[podman]>=23.0.0
 
 4. **.gitignore** - Repository exclusions
    - Location: `.gitignore`
@@ -509,7 +509,7 @@ python_info/collections/ansible_collections/unixtools/python_info/
 
 **Molecule Tests** (`molecule/default/`):
 
-- Uses Docker with Ubuntu 22.04 image
+- Uses Podman with Ubuntu 22.04 image
 - `prepare.yml` installs Python for testing
 - `converge.yml` runs the role
 - `verify.yml` validates:

@@ -150,19 +150,20 @@ molecule --version
 molecule drivers
 ```
 
-### Docker Setup (for Molecule testing)
+### Podman Setup (for Molecule testing)
 
-Molecule uses Docker for testing by default. Ensure Docker is installed:
+Molecule uses Podman for testing. Ensure Podman is installed:
 
 ```bash
-# Verify Docker installation
-docker --version
-docker ps
+# Verify Podman installation
+podman --version
+podman ps
 
-# If Docker is not installed:
-# - Linux: Follow https://docs.docker.com/engine/install/
-# - macOS: Install Docker Desktop from https://www.docker.com/products/docker-desktop
-# - Windows: Install Docker Desktop from https://www.docker.com/products/docker-desktop
+# If Podman is not installed:
+# - Linux (RHEL/Fedora): sudo dnf install podman
+# - Linux (Debian/Ubuntu): sudo apt-get install podman
+# - macOS: brew install podman && podman machine init && podman machine start
+# - Windows: Follow https://podman.io/getting-started/installation
 ```
 
 ## Git Configuration
@@ -211,8 +212,8 @@ ansible-lint --version
 # 5. Molecule
 molecule --version
 
-# 6. Docker (for testing)
-docker --version
+# 6. Podman (for testing)
+podman --version
 
 # 7. Collections installed
 ansible-galaxy collection list | grep ansible.posix
@@ -240,14 +241,19 @@ source .venv/bin/activate
 pip install ansible
 ```
 
-### Issue: Molecule fails to start Docker containers
+### Issue: Molecule fails to start Podman containers
 
-**Solution**: Ensure Docker daemon is running
+**Solution**: Ensure Podman service is running
 
 ```bash
-# Start Docker Desktop (macOS/Windows)
-# Or start Docker service (Linux)
-sudo systemctl start docker
+# On macOS: Ensure Podman machine is started
+podman machine start
+
+# On Linux: Ensure Podman socket is available
+systemctl --user start podman.socket
+
+# Check Podman status
+podman info
 ```
 
 ### Issue: Permission denied when activating virtual environment

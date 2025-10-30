@@ -126,13 +126,15 @@ Obey to rules/ANSIBLE_BP_v2.md document for information about Ansible Best Pract
 
 1. Use Molecule for role testing and ansible-test for collection testing
 
-2. Test idempotency - ensure tasks can run multiple times without changing state
+2. Use Podman to create test time targets
 
-3. Test different scenarios - success cases, error handling, and edge cases
+3. Test idempotency - ensure tasks can run multiple times without changing state
 
-4. Include syntax validation (`ansible-playbook --syntax-check`) in your testing pipeline
+4. Test different scenarios - success cases, error handling, and edge cases
 
-5. Use `--check` mode (dry-run) to validate changes before applying them
+5. Include syntax validation (`ansible-playbook --syntax-check`) in your testing pipeline
+
+6. Use `--check` mode (dry-run) to validate changes before applying them
 
 ## Documentation
 

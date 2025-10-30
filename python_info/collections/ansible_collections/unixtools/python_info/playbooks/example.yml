@@ -22,4 +22,3 @@
       ansible.builtin.debug:
         msg: "Python 3 is available"
       when: python_info_versions_list | selectattr('version', 'search', 'Python 3') | list | length > 0
-

@@ -123,13 +123,13 @@ collections:
 
 ## Testing
 
-The collection is tested using Molecule with Docker containers.
+The collection is tested using Molecule with Podman containers.
 
 ### Prerequisites
 
 ```bash
 # Install testing dependencies
-pip install molecule molecule-plugins[docker] ansible-lint
+pip install molecule molecule-plugins[podman] ansible-lint
 ```
 
 ### Running Tests
