@@ -47,4 +47,3 @@
       loop: "{{ python_info_versions_list }}"
       loop_control:
         label: "{{ item.path }}"
-
