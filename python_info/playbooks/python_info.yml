@@ -7,7 +7,11 @@
       ansible.builtin.include_role:
         name: unixtools.python_info.python_info
 
-    - name: Display all discovered Python versions
+    - name: Display complete python_info_versions_list fact
+      ansible.builtin.debug:
+        var: python_info_versions_list
+
+    - name: Display summary
       ansible.builtin.debug:
         msg: "Found {{ python_info_versions_list | length }} Python installation(s)"
 
