@@ -1,0 +1,98 @@
+---
+- name: Validate role arguments
+  ansible.builtin.validate_argument_spec:
+    argument_spec: {}
+
+- name: Find Python executables in PATH
+  ansible.builtin.shell: |
+    which -a python python2 python3 2>/dev/null || true
+  register: python_info_path_results
+  changed_when: false
+
+- name: Parse PATH results into list
+  ansible.builtin.set_fact:
+    python_info_path_list: "{{ python_info_path_results.stdout_lines | select() | list }}"
+
+- name: Find Python in standard locations
+  ansible.builtin.find:
+    paths:
+      - /usr/bin
+      - /usr/local/bin
+    patterns: 'python*'
+    file_type: file
+    recurse: false
+  register: python_info_standard_locations
+
+- name: Extract paths from standard locations
+  ansible.builtin.set_fact:
+    python_info_standard_list: "{{ python_info_standard_locations.files | map(attribute='path') | list }}"
+
+- name: Check for pyenv directory
+  ansible.builtin.stat:
+    path: "{{ ansible_env.HOME }}/.pyenv/versions"
+  register: python_info_pyenv_dir
+
+- name: Find pyenv Python installations
+  ansible.builtin.find:
+    paths: "{{ ansible_env.HOME }}/.pyenv/versions"
+    patterns: 'python'
+    file_type: file
+    recurse: true
+  when: python_info_pyenv_dir.stat.exists
+  register: python_info_pyenv_results
+
+- name: Extract paths from pyenv results
+  ansible.builtin.set_fact:
+    python_info_pyenv_list: "{{ python_info_pyenv_results.files | map(attribute='path') | list }}"
+  when: python_info_pyenv_dir.stat.exists
+
+- name: Initialize empty pyenv list if not found
+  ansible.builtin.set_fact:
+    python_info_pyenv_list: []
+  when: not python_info_pyenv_dir.stat.exists
+
+- name: Combine all Python paths
+  ansible.builtin.set_fact:
+    python_info_all_paths: "{{ (python_info_path_list + python_info_standard_list + python_info_pyenv_list) | unique }}"
+
+- name: Get Python version information
+  ansible.builtin.command: "{{ python_info_item }} --version"
+  loop: "{{ python_info_all_paths }}"
+  loop_control:
+    loop_var: python_info_item
+  register: python_info_versions
+  failed_when: false
+  changed_when: false
+
+- name: Get canonical paths
+  ansible.builtin.stat:
+    path: "{{ python_info_item.python_info_item }}"
+  loop: "{{ python_info_versions.results }}"
+  loop_control:
+    loop_var: python_info_item
+  register: python_info_canonical_paths
+  when: python_info_item.rc == 0
+
+- name: Build Python information list
+  ansible.builtin.set_fact:
+    python_info_result: "{{ python_info_result | default([]) + [python_info_dict] }}"
+  loop: "{{ python_info_canonical_paths.results }}"
+  loop_control:
+    loop_var: python_info_loop_item
+  vars:
+    python_info_dict:
+      path: "{{ python_info_loop_item.stat.path }}"
+      link_path: "{{ python_info_loop_item.python_info_item.python_info_item }}"
+      version: "{{ python_info_loop_item.python_info_item.stdout | default(python_info_loop_item.python_info_item.stderr, true) | trim }}"
+  when:
+    - python_info_loop_item.python_info_item is defined
+    - not python_info_loop_item.skipped | default(false)
+
+- name: Remove duplicates by canonical path
+  ansible.builtin.set_fact:
+    python_info_versions_list: "{{ python_info_result | default([]) | unique(attribute='path') }}"
+
+- name: Display discovered Python versions
+  ansible.builtin.debug:
+    msg: "Found {{ python_info_versions_list | length }} Python installation(s)"
+    verbosity: 1

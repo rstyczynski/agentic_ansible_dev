@@ -1,0 +1,25 @@
+---
+- name: Example playbook for python_info role
+  hosts: localhost
+  gather_facts: true
+  tasks:
+    - name: Gather Python installation information
+      ansible.builtin.include_role:
+        name: unixtools.python_info.python_info
+
+    - name: Display all discovered Python versions
+      ansible.builtin.debug:
+        msg: "Found {{ python_info_versions_list | length }} Python installation(s)"
+
+    - name: Show details of each Python installation
+      ansible.builtin.debug:
+        msg: "{{ item.version }} at {{ item.path }}"
+      loop: "{{ python_info_versions_list }}"
+      loop_control:
+        label: "{{ item.version }}"
+
+    - name: Check for Python 3
+      ansible.builtin.debug:
+        msg: "Python 3 is available"
+      when: python_info_versions_list | selectattr('version', 'search', 'Python 3') | list | length > 0
+

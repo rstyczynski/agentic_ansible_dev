@@ -1,0 +1,47 @@
+---
+- name: Verify
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Verify Python info was collected
+      ansible.builtin.assert:
+        that:
+          - python_info_versions_list is defined
+          - python_info_versions_list | length > 0
+        fail_msg: "python_info_versions_list is not defined or empty"
+        success_msg: "python_info_versions_list is defined and contains {{ python_info_versions_list | length }} item(s)"
+
+    - name: Verify structure of first Python entry
+      ansible.builtin.assert:
+        that:
+          - python_info_versions_list[0].path is defined
+          - python_info_versions_list[0].path | length > 0
+          - python_info_versions_list[0].link_path is defined
+          - python_info_versions_list[0].version is defined
+          - python_info_versions_list[0].version is search('Python')
+        fail_msg: "Python entry structure is invalid"
+        success_msg: "Python entry structure is valid"
+
+    - name: Display discovered Python versions
+      ansible.builtin.debug:
+        msg: "{{ item.version }} at {{ item.path }}"
+      loop: "{{ python_info_versions_list }}"
+      loop_control:
+        label: "{{ item.version }}"
+
+    - name: Verify no duplicate canonical paths
+      ansible.builtin.assert:
+        that:
+          - python_info_versions_list | map(attribute='path') | list | length == python_info_versions_list | map(attribute='path') | list | unique | length
+        fail_msg: "Duplicate canonical paths found"
+        success_msg: "No duplicate canonical paths"
+
+    - name: Check that paths are absolute
+      ansible.builtin.assert:
+        that:
+          - item.path is match('^/')
+        fail_msg: "Path {{ item.path }} is not absolute"
+      loop: "{{ python_info_versions_list }}"
+      loop_control:
+        label: "{{ item.path }}"
+

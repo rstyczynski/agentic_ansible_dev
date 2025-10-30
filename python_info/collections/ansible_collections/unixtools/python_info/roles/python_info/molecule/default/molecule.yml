@@ -1,0 +1,18 @@
+---
+dependency:
+  name: galaxy
+driver:
+  name: docker
+platforms:
+  - name: ubuntu-python-info
+    image: ubuntu:22.04
+    pre_build_image: true
+    command: /bin/bash -c "while true; do sleep 10000; done"
+provisioner:
+  name: ansible
+  config_options:
+    defaults:
+      callbacks_enabled: profile_tasks, timer
+verifier:
+  name: ansible
+

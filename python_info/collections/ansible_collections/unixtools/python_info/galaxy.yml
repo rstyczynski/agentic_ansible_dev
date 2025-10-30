@@ -1,0 +1,26 @@
+---
+namespace: unixtools
+name: python_info
+version: 1.0.0
+readme: README.md
+authors:
+  - Ansible Implementor
+
+description: Collection for gathering Python installation information on Unix-like systems
+
+license:
+  - MIT
+
+tags:
+  - python
+  - system
+  - discovery
+  - infrastructure
+
+dependencies: {}
+
+repository: https://github.com/example/unixtools-python_info
+documentation: https://github.com/example/unixtools-python_info
+homepage: https://github.com/example/unixtools-python_info
+issues: https://github.com/example/unixtools-python_info/issues
+
