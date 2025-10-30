@@ -1,10 +1,9 @@
 ---
 - name: Prepare
   hosts: all
-  gather_facts: false
+  gather_facts: true
   tasks:
-    - name: Install Python for testing
-      ansible.builtin.raw: |
-        apt-get update && apt-get install -y python3 python3-pip
-      changed_when: false
+    - name: Verify Python is available
+      ansible.builtin.debug:
+        msg: "Python {{ ansible_python_version }} is available"
 

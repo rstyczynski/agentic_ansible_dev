@@ -6,13 +6,21 @@ driver:
 platforms:
   - name: ubuntu-python-info
     image: ubuntu:22.04
-    pre_build_image: true
+    pre_build_image: false
     command: /bin/bash -c "while true; do sleep 10000; done"
+    dockerfile: |
+      FROM ubuntu:22.04
+      RUN apt-get update && apt-get install -y python3 python3-pip bash && rm -rf /var/lib/apt/lists/*
 provisioner:
   name: ansible
   config_options:
     defaults:
       callbacks_enabled: profile_tasks, timer
+      remote_tmp: /tmp/.ansible-${USER}/tmp
+  inventory:
+    host_vars:
+      ubuntu-python-info:
+        ansible_connection: containers.podman.podman
 verifier:
   name: ansible
 
