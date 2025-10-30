@@ -3,7 +3,6 @@
   hosts: all
   gather_facts: true
   tasks:
-    - name: Include python_info role
-      ansible.builtin.include_role:
-        name: python_info
+    - name: Include python_info role tasks
+      ansible.builtin.include_tasks: ../../tasks/main.yml
 

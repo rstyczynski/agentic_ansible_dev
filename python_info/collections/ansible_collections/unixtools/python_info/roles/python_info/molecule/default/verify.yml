@@ -1,8 +1,11 @@
 ---
 - name: Verify
   hosts: all
-  gather_facts: false
+  gather_facts: true
   tasks:
+    - name: Run python_info role for verification
+      ansible.builtin.include_tasks: ../../tasks/main.yml
+
     - name: Verify Python info was collected
       ansible.builtin.assert:
         that:
