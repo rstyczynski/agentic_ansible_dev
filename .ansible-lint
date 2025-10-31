@@ -1,0 +1,22 @@
+---
+# Ansible Lint Configuration
+
+# Skip list - rules to be skipped
+skip_list:
+  - yaml[new-line-at-end-of-file]  # Disable new line at end of file requirement
+
+# Set the file to be used for custom linting rules
+# profile: production
+
+# Exclude paths from linting
+# exclude_paths:
+#   - .cache/
+#   - .github/
+
+# Enable/disable specific rules
+# warn_list:
+#   - experimental
+
+# Offline mode
+# offline: false
+
